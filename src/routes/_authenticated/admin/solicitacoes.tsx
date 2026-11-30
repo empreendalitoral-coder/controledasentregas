@@ -131,9 +131,13 @@ function SolicAdminPage() {
   }
 
   async function verComprovante(path: string) {
-    const { data, error } = await supabase.storage.from("comprovantes").createSignedUrl(path, 120);
+    const { data, error } = await supabase.storage.from("comprovantes").download(path);
     if (error || !data) { toast.error("Não foi possível abrir"); return; }
-    setPreview(data.signedUrl);
+    setPreview((old) => { if (old) URL.revokeObjectURL(old); return URL.createObjectURL(data); });
+  }
+
+  function fecharPreview() {
+    setPreview((old) => { if (old) URL.revokeObjectURL(old); return null; });
   }
 
   async function copiarContato(s: Solic) {
@@ -215,8 +219,8 @@ function SolicAdminPage() {
       </ul>
 
       {preview && (
-        <div className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" onClick={() => setPreview(null)}>
-          <button className="absolute top-4 right-4 size-10 rounded-full bg-secondary grid place-items-center" onClick={() => setPreview(null)}>
+        <div className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" onClick={fecharPreview}>
+          <button className="absolute top-4 right-4 size-10 rounded-full bg-secondary grid place-items-center" onClick={fecharPreview}>
             <X className="size-5" />
           </button>
           <img src={preview} alt="Comprovante de pagamento" className="max-h-full max-w-full object-contain rounded-lg" />
