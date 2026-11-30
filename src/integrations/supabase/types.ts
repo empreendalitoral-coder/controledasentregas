@@ -1283,6 +1283,32 @@ export type Database = {
         }
         Relationships: []
       }
+      ranking_participantes: {
+        Row: {
+          created_at: string
+          estado: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          estado: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          estado?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ranking_participantes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       recebimentos: {
         Row: {
           created_at: string
@@ -1722,6 +1748,16 @@ export type Database = {
         }[]
       }
       get_referral_wallet: { Args: never; Returns: Json }
+      get_weekly_ranking: {
+        Args: { _estado: string }
+        Returns: {
+          is_own: boolean
+          nome: string
+          pacotes: number
+          posicao: number
+          taxa: number
+        }[]
+      }
       has_financial_premium_access: { Args: never; Returns: boolean }
       moderate_community_message: {
         Args: { _action: string; _message_id: string; _reason: string }
