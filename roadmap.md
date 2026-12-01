@@ -1,5 +1,12 @@
 # Diagnóstico do aplicativo
 
+## Revisão completa de segurança — 01/12/2026
+- [x] Executar verificação básica de acesso ao banco — nenhum problema encontrado.
+- [x] Verificar dependências — foram encontrados avisos de vulnerabilidades que precisam de correção.
+- [ ] Concluir análise aprofundada — aguarda resultado da análise já iniciada.
+- [ ] Corrigir os problemas confirmados, atualizar dependências vulneráveis e validar com testes e nova verificação.
+- [ ] Registrar a resolução dos alertas corrigidos e informar eventuais bloqueios antes de ampliar a divulgação.
+
 ## Vídeo vertical para TikTok (cadastros)
 - [x] Roteiro e storyboard apresentados; continuação autorizada em 19/11/2026.
 - [x] Substituir o apresentador fictício pelo rosto da foto enviada em 19/11/2026; quatro cenas geradas e conferidas em 20/11, galeria v2 pronta.
