@@ -1,5 +1,10 @@
 # Diagnóstico do aplicativo
 
+## Card de Status estilo FIFA
+- [x] Calcular pacotes e taxa da semana e patente pelas entregas concluídas, sem valores financeiros.
+- [x] Criar imagem vertical com foto opcional, QR Code de indicação, compartilhamento nativo e download.
+- [x] Adicionar testes das regras e validar o fluxo autenticado no celular; download 1080×1920 conferido com 118 entregas e taxa 98,3%, 95 testes aprovados.
+
 ## Revisão completa de segurança — 01/12/2026
 - [x] Executar verificação básica de acesso ao banco — nenhum problema encontrado.
 - [x] Verificar dependências — foram encontrados avisos de vulnerabilidades que precisam de correção.

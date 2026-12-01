@@ -20,7 +20,18 @@ export const lerNotaFn = createServerFn({ method: "POST" })
     if (!valid) throw new Error("O conteúdo não corresponde ao formato do arquivo.");
     return input;
   })
-  .handler(async ({ data }): Promise<LeituraNota> => {
+  .handler(async ({ data, context }): Promise<LeituraNota> => {
+    const { data: premium, error: premiumError } = await context.supabase
+      .from("usuarios_premium")
+      .select("ativo,data_validade")
+      .eq("user_id", context.userId)
+      .maybeSingle();
+    if (premiumError) throw new Error("Não foi possível confirmar seu plano. Tente novamente.");
+    const validUntil = premium?.data_validade ? Date.parse(premium.data_validade) : Number.NaN;
+    if (!premium?.ativo || !Number.isFinite(validUntil) || validUntil < Date.now()) {
+      throw new Error("A leitura por IA é exclusiva para Premium ou teste ativo. Você ainda pode preencher manualmente.");
+    }
+
     const { generateResponse, GatewayError } = await import("@lovable.dev/ai-gateway");
     const isPdf = data.dataUrl.startsWith("data:application/pdf");
     const prompt =
