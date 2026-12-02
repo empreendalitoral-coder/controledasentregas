@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { currentDeliveryWeek, deliveryRank, statusCardMetrics } from "./status-card";
+import {
+  currentDeliveryWeek,
+  deliveryRank,
+  hasCareerOverOneYear,
+  statusCardMetrics,
+} from "./status-card";
 
 const record = (data: string, pacotes: number, insucessos = 0, trabalhou = true) => ({
   id: data,
@@ -72,5 +77,27 @@ describe("delivery ranks", () => {
     [5000, "Lenda da estrada"],
   ])("uses total successful deliveries: %i", (delivered, expected) => {
     expect(deliveryRank(delivered)).toBe(expected);
+  });
+});
+
+describe("status card periods", () => {
+  const now = new Date(2026, 11, 1, 12);
+  const records = [
+    record("2024-06-10", 100, 0),
+    record("2026-03-05", 40, 0),
+    record("2026-12-01", 10, 1),
+  ];
+  it("month counts only the current month", () => {
+    expect(statusCardMetrics(records, now, "mes").packages).toBe(10);
+  });
+  it("year counts only the current year", () => {
+    expect(statusCardMetrics(records, now, "ano").packages).toBe(50);
+  });
+  it("career counts everything", () => {
+    expect(statusCardMetrics(records, now, "trajetoria").packages).toBe(150);
+  });
+  it("career unlocks only after more than one year", () => {
+    expect(hasCareerOverOneYear(records, now)).toBe(true);
+    expect(hasCareerOverOneYear([record("2026-01-01", 5)], now)).toBe(false);
   });
 });

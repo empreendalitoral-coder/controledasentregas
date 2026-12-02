@@ -14,7 +14,13 @@ import { Switch } from "@/components/ui/switch";
 import { compressImage } from "@/lib/compress-image";
 import { downloadImage } from "@/lib/image-download";
 import { referralLandingLink, referralQuery } from "@/lib/referrals";
-import { statusCardCaption, statusCardMetrics } from "@/lib/status-card";
+import {
+  STATUS_CARD_PERIODS,
+  hasCareerOverOneYear,
+  statusCardCaption,
+  statusCardMetrics,
+  type StatusCardPeriod,
+} from "@/lib/status-card";
 import { renderStatusCardImage } from "@/lib/status-card-image";
 import { useFullStore } from "@/lib/store";
 
@@ -31,7 +37,20 @@ export function DeliveryStatusCard() {
   const fileInput = useRef<HTMLInputElement>(null);
   const referral = useQuery({ ...referralQuery, enabled: open });
   const link = referralLandingLink(referral.data?.wallet.code);
-  const metrics = useMemo(() => statusCardMetrics(state.lancamentos), [state.lancamentos]);
+  const [period, setPeriod] = useState<StatusCardPeriod>("semana");
+  const career = useMemo(() => hasCareerOverOneYear(state.lancamentos), [state.lancamentos]);
+  const periods = (Object.keys(STATUS_CARD_PERIODS) as StatusCardPeriod[]).filter(
+    (p) => p !== "trajetoria" || career,
+  );
+  const metrics = useMemo(
+    () => statusCardMetrics(state.lancamentos, new Date(), period),
+    [state.lancamentos, period],
+  );
+  const weekly = useMemo(() => statusCardMetrics(state.lancamentos), [state.lancamentos]);
+  const anyPackages = useMemo(
+    () => state.lancamentos.some((r) => r.trabalhou && (r.pacotes ?? 0) > 0),
+    [state.lancamentos],
+  );
   const name = state.motorista.nome.trim() || "Motorista";
   const photo = customPhoto ?? state.motorista.foto;
   const waitingForReferral = referral.isFetching;
@@ -80,15 +99,15 @@ export function DeliveryStatusCard() {
 
   async function share() {
     if (!image || busy) return;
-    const filename = `entrega-pro-card-${metrics.week.startKey}.png`;
+    const filename = `entrega-pro-card-${metrics.period}-${metrics.week.startKey}.png`;
     const file = new File([image.blob], filename, { type: "image/png" });
-    const caption = statusCardCaption(metrics.periodLabel, link);
+    const caption = statusCardCaption(metrics.periodLabel, link, metrics.copy.title);
     setBusy(true);
     try {
       if (navigator.share && navigator.canShare?.({ files: [file] })) {
         await navigator.share({
           files: [file],
-          title: "Meu card da semana — Entrega Pro",
+          title: `Meu ${metrics.copy.title} — Entrega Pro`,
           text: caption,
         });
       } else {
@@ -118,21 +137,25 @@ export function DeliveryStatusCard() {
           <div className="min-w-0 flex-1">
             <h2 className="font-display text-lg font-bold">Seu card de status</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Mostre sua patente, entregas e taxa da semana sem revelar quanto você ganhou.
+              Mostre sua patente, entregas e taxa da semana, do mês ou do ano sem revelar quanto
+              você ganhou.
             </p>
           </div>
         </div>
         <Button
           className="relative z-10 mt-4 w-full"
-          disabled={!state.hydrated || Boolean(state.loadError) || metrics.packages === 0}
-          onClick={() => setOpen(true)}
+          disabled={!state.hydrated || Boolean(state.loadError) || !anyPackages}
+          onClick={() => {
+            setPeriod(weekly.packages > 0 ? "semana" : "mes");
+            setOpen(true);
+          }}
         >
           <Trophy className="size-4" />
           Criar meu card
         </Button>
-        {state.hydrated && metrics.packages === 0 && (
+        {state.hydrated && !anyPackages && (
           <p className="relative z-10 mt-2 text-center text-xs text-muted-foreground">
-            Lance um dia com pacotes nesta semana para criar o card.
+            Lance um dia com pacotes para criar o card.
           </p>
         )}
       </section>
@@ -140,11 +163,35 @@ export function DeliveryStatusCard() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-h-[94dvh] w-[calc(100%-1rem)] max-w-md overflow-y-auto rounded-lg p-4">
           <DialogHeader>
-            <DialogTitle>Meu card da semana</DialogTitle>
+            <DialogTitle>Meu {metrics.copy.title}</DialogTitle>
             <DialogDescription>
               {metrics.periodLabel} • {metrics.rank}
             </DialogDescription>
           </DialogHeader>
+          <div
+            role="tablist"
+            aria-label="Período do card"
+            className="grid gap-1 rounded-md bg-muted p-1"
+            style={{ gridTemplateColumns: `repeat(${periods.length}, minmax(0, 1fr))` }}
+          >
+            {periods.map((p) => (
+              <button
+                key={p}
+                type="button"
+                role="tab"
+                aria-selected={period === p}
+                onClick={() => setPeriod(p)}
+                className={`rounded px-1 py-1.5 text-xs font-semibold ${period === p ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
+              >
+                {STATUS_CARD_PERIODS[p].tab}
+              </button>
+            ))}
+          </div>
+          {!career && (
+            <p className="text-xs text-muted-foreground">
+              O card da Trajetória libera quando você completar mais de 1 ano de lançamentos.
+            </p>
+          )}
           <div className="grid grid-cols-2 gap-2">
             <Button
               variant="secondary"
@@ -175,26 +222,32 @@ export function DeliveryStatusCard() {
           <p className="text-xs text-muted-foreground">
             A foto é usada só nesta imagem e não é enviada para o Feed.
           </p>
-          <div className="mx-auto aspect-[9/16] max-h-[48dvh] w-full overflow-hidden rounded-md bg-card">
-            {image && !waitingForReferral ? (
-              <img
-                src={image.url}
-                alt={`Card de ${name}: patente ${metrics.rank}, ${metrics.deliveredLabel} entregas e taxa ${metrics.rateLabel}`}
-                className="size-full object-contain"
-              />
-            ) : error ? (
-              <div className="grid size-full place-content-center gap-3 p-4 text-center">
-                <p className="text-sm text-destructive">{error}</p>
-                <Button variant="secondary" onClick={() => setRetry((value) => value + 1)}>
-                  Tentar novamente
-                </Button>
-              </div>
-            ) : (
-              <div className="grid size-full place-items-center">
-                <Loader2 className="size-7 animate-spin text-primary" aria-label="Criando card" />
-              </div>
-            )}
-          </div>
+          {metrics.packages === 0 ? (
+            <p className="rounded-md border border-border p-4 text-center text-sm text-muted-foreground">
+              Sem pacotes lançados {metrics.copy.within}. Escolha outro período.
+            </p>
+          ) : (
+            <div className="mx-auto aspect-[9/16] max-h-[48dvh] w-full overflow-hidden rounded-md bg-card">
+              {image && !waitingForReferral ? (
+                <img
+                  src={image.url}
+                  alt={`Card de ${name}: patente ${metrics.rank}, ${metrics.deliveredLabel} entregas e taxa ${metrics.rateLabel}`}
+                  className="size-full object-contain"
+                />
+              ) : error ? (
+                <div className="grid size-full place-content-center gap-3 p-4 text-center">
+                  <p className="text-sm text-destructive">{error}</p>
+                  <Button variant="secondary" onClick={() => setRetry((value) => value + 1)}>
+                    Tentar novamente
+                  </Button>
+                </div>
+              ) : (
+                <div className="grid size-full place-items-center">
+                  <Loader2 className="size-7 animate-spin text-primary" aria-label="Criando card" />
+                </div>
+              )}
+            </div>
+          )}
           {referral.isError && (
             <p className="text-xs text-muted-foreground">
               Seu convite não carregou; o QR Code abre a página do app.
@@ -202,7 +255,9 @@ export function DeliveryStatusCard() {
           )}
           <div className="flex flex-col gap-2">
             <Button
-              disabled={!image || waitingForReferral || busy || Boolean(error)}
+              disabled={
+                !image || waitingForReferral || busy || Boolean(error) || metrics.packages === 0
+              }
               onClick={() => void share()}
             >
               <Share2 />
@@ -210,10 +265,13 @@ export function DeliveryStatusCard() {
             </Button>
             <Button
               variant="secondary"
-              disabled={!image || waitingForReferral || Boolean(error)}
+              disabled={!image || waitingForReferral || Boolean(error) || metrics.packages === 0}
               onClick={() => {
                 if (image)
-                  downloadImage(image.blob, `entrega-pro-card-${metrics.week.startKey}.png`);
+                  downloadImage(
+                    image.blob,
+                    `entrega-pro-card-${metrics.period}-${metrics.week.startKey}.png`,
+                  );
               }}
             >
               <Download />

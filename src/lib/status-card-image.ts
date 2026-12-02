@@ -105,7 +105,7 @@ export async function renderStatusCardImage(data: StatusCardImageData): Promise<
   ctx.restore();
 
   text("ENTREGA PRO", 64, 88, 40, "primary", 800);
-  text("STATUS DA SEMANA", 64, 136, 24, "muted-foreground", 600);
+  text(data.metrics.copy.heading, 64, 136, 24, "muted-foreground", 600);
   text(data.metrics.periodLabel, 1016, 88, 25, "foreground", 600, 500, "right");
 
   ctx.fillStyle = color("card");
@@ -158,7 +158,7 @@ export async function renderStatusCardImage(data: StatusCardImageData): Promise<
   text(data.metrics.rank.toUpperCase(), 775, 743, 32, "primary", 800, 290, "center");
 
   text(data.name.trim() || "Motorista", 94, 920, 70, "foreground", 800, 880);
-  text("MINHA SEMANA NA ESTRADA", 96, 972, 25, "muted-foreground", 600);
+  text(data.metrics.copy.lane, 96, 972, 25, "muted-foreground", 600);
 
   const stats = [
     { label: "ENTREGAS", value: data.metrics.deliveredLabel },
@@ -174,7 +174,7 @@ export async function renderStatusCardImage(data: StatusCardImageData): Promise<
     text(stat.label, x + 139, 1182, 23, "muted-foreground", 700, 240, "center");
   });
   text(
-    `${data.metrics.days} ${data.metrics.days === 1 ? "dia com entregas" : "dias com entregas"} nesta semana`,
+    `${data.metrics.days} ${data.metrics.days === 1 ? "dia com entregas" : "dias com entregas"} ${data.metrics.copy.within}`,
     94,
     1295,
     30,
