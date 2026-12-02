@@ -8,7 +8,9 @@
 ## Revisão completa de segurança — 01/12/2026
 - [x] Executar verificação básica de acesso ao banco — nenhum problema encontrado.
 - [x] Verificar dependências — foram encontrados avisos de vulnerabilidades que precisam de correção.
-- [ ] Concluir análise aprofundada — aguarda resultado da análise já iniciada.
+- [x] Concluir análise aprofundada — 18 apontamentos.
+- [x] Admins desativados perdem permissões; leitura de recibos por IA exige Premium/teste (97 testes, compilação ok).
+- [ ] Remover tarefas antigas de limpeza de contas e lembretes (ids 1 e 2) após a primeira execução das novas (ids 5 e 6), que só funcionam após publicar.
 - [ ] Corrigir os problemas confirmados, atualizar dependências vulneráveis e validar com testes e nova verificação.
 - [ ] Registrar a resolução dos alertas corrigidos e informar eventuais bloqueios antes de ampliar a divulgação.
 

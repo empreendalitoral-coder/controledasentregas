@@ -10,8 +10,12 @@ export const Route = createFileRoute("/api/public/hooks/notificacoes-diarias")({
     handlers: {
       POST: async ({ request }) => {
         const { assertCronRequest } = await import("@/lib/cron-auth.server");
-        const denied = await assertCronRequest(request);
-        if (denied) return denied;
+        // Accept the legacy private credential during migration, then the managed schedule credential.
+        if (await assertCronRequest(request)) {
+          const { authenticateCronRequest } = await import("@/integrations/supabase/cron-auth");
+          const authFailure = await authenticateCronRequest(request);
+          if (authFailure) return authFailure;
+        }
 
 
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
