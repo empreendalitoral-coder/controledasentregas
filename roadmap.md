@@ -4,6 +4,8 @@
 - [x] Calcular pacotes e taxa da semana e patente pelas entregas concluídas, sem valores financeiros.
 - [x] Criar imagem vertical com foto opcional, QR Code de indicação, compartilhamento nativo e download.
 - [x] Adicionar testes das regras e validar o fluxo autenticado no celular; download 1080×1920 conferido com 118 entregas e taxa 98,3%, 95 testes aprovados.
+- [x] Oferecer Semana, Mês, Ano e Trajetória; liberar Trajetória somente após mais de um ano de lançamentos e avisar quando um período não tem pacotes.
+- [x] Validar os quatro períodos com conta temporária e lançamentos pela tela: imagens 1080×1920, totais e taxas corretos, download da Trajetória confirmado; 101 testes aprovados.
 
 ## Revisão completa de segurança — 01/12/2026
 - [x] Executar verificação básica de acesso ao banco — nenhum problema encontrado.
