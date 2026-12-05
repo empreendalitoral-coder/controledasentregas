@@ -169,6 +169,13 @@
       "when": 1796092308299,
       "tag": "0023_require_active_admin_for_admin_role",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796440406842,
+      "tag": "0024_create_radar_alertas",
+      "breakpoints": true
     }
   ]
 }
