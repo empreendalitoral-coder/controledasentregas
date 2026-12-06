@@ -161,4 +161,4 @@
 - [x] Corrigir apagamento do próprio aviso: mesma causa; passa a usar função autenticada que só apaga a linha de quem enviou (migration 0026)
 - [x] Conferir o fluxo no celular com conta temporária: enviar aviso, votar "Ainda tá assim", mudar para "Liberou" (aparece "normalizou") e apagar; a lista volta a ficar vazia
 - [x] Acrescentar 7 testes das regras de voto e apagamento; 108 testes aprovados
-- [ ] Publicar a versão com o Radar e as duas correções
+- [x] Publicação solicitada em 06/12/2026 para meuentregapro.app; verificação básica de segurança sem achados no commit novo
