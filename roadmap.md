@@ -162,3 +162,8 @@
 - [x] Conferir o fluxo no celular com conta temporária: enviar aviso, votar "Ainda tá assim", mudar para "Liberou" (aparece "normalizou") e apagar; a lista volta a ficar vazia
 - [x] Acrescentar 7 testes das regras de voto e apagamento; 108 testes aprovados
 - [x] Publicação solicitada em 06/12/2026 para meuentregapro.app; verificação básica de segurança sem achados no commit novo
+
+## Assistente MEI Premium
+- [ ] Criar conversa especializada com fontes oficiais e acesso Premium validado no servidor.
+- [ ] Conectar resumo fiscal do próprio motorista sem alterar cálculos ou registros.
+- [ ] Adicionar atalhos na Central Fiscal e em Mais; testar acesso e conversa.
