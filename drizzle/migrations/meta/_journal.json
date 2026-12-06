@@ -176,6 +176,20 @@
       "when": 1796440406842,
       "tag": "0024_create_radar_alertas",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1796516202926,
+      "tag": "0025_fix_radar_vote_policy",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1796516349338,
+      "tag": "0026_radar_alerta_apagar_por_funcao",
+      "breakpoints": true
     }
   ]
 }

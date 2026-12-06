@@ -1794,6 +1794,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      apagar_radar_alerta: { Args: { _alerta: string }; Returns: undefined }
       attach_referral_receipt: {
         Args: { _id: string; _path: string }
         Returns: undefined
@@ -1905,6 +1906,7 @@ export type Database = {
         Args: { _action: string; _message_id: string; _reason: string }
         Returns: undefined
       }
+      radar_alerta_ativo: { Args: { _alerta: string }; Returns: boolean }
       record_site_visit: { Args: { _visitor: string }; Returns: undefined }
       refund_referral_payment: {
         Args: { _id: string; _reason: string }

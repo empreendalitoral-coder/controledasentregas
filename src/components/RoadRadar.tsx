@@ -59,7 +59,7 @@ export function RoadRadar() {
     if (error) toast.error("Não foi possível registrar."); else void load();
   }
   async function apagar(a: Alerta) {
-    const { error } = await supabase.from("radar_alertas").delete().eq("id", a.id);
+    const { error } = await supabase.rpc("apagar_radar_alerta", { _alerta: a.id });
     if (error) toast.error("Não foi possível apagar."); else void load();
   }
 

@@ -153,3 +153,12 @@
 - [x] Página /calculadora com calculadora rápida e recursos reais do app
 - [x] Conectar convites e resumo compartilhado a /conheca, preservar indicação até o cadastro e oferecer prévia e retorno pela tela de login.
 - [x] Conferir navegação de convite no celular e computador e testes de indicação: oito testes aprovados; conta temporária confirmou convite e prévia, cadastro simulado confirmou código enviado sem criar outra conta ou enviar e-mail. Sem alterar comissões nem publicar.
+
+# Radar da Estrada
+
+- [x] Criar avisos por estado com expiração em 3 horas, limite de envio e identificação só do primeiro nome
+- [x] Corrigir voto recusado: a regra de voto lia a tabela de avisos, que o motorista não pode ler; passa a usar função própria (migration 0025)
+- [x] Corrigir apagamento do próprio aviso: mesma causa; passa a usar função autenticada que só apaga a linha de quem enviou (migration 0026)
+- [x] Conferir o fluxo no celular com conta temporária: enviar aviso, votar "Ainda tá assim", mudar para "Liberou" (aparece "normalizou") e apagar; a lista volta a ficar vazia
+- [x] Acrescentar 7 testes das regras de voto e apagamento; 108 testes aprovados
+- [ ] Publicar a versão com o Radar e as duas correções
