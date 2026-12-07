@@ -24,6 +24,7 @@ import { Route as AuthenticatedAbastecimentosRouteImport } from './routes/_authe
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as AuthenticatedComunidadeRouteImport } from './routes/_authenticated/comunidade'
 import { Route as AuthenticatedContaExcluidaRouteImport } from './routes/_authenticated/conta-excluida'
+import { Route as AuthenticatedContadorMeiRouteImport } from './routes/_authenticated/contador-mei'
 import { Route as AuthenticatedDiagnosticoRouteImport } from './routes/_authenticated/diagnostico'
 import { Route as AuthenticatedFeedRouteImport } from './routes/_authenticated/feed'
 import { Route as AuthenticatedFeedbackRouteImport } from './routes/_authenticated/feedback'
@@ -138,6 +139,12 @@ const AuthenticatedContaExcluidaRoute =
   AuthenticatedContaExcluidaRouteImport.update({
     id: '/conta-excluida',
     path: '/conta-excluida',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedContadorMeiRoute =
+  AuthenticatedContadorMeiRouteImport.update({
+    id: '/contador-mei',
+    path: '/contador-mei',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedDiagnosticoRoute =
@@ -373,6 +380,7 @@ export interface FileRoutesByFullPath {
   '/abastecimentos': typeof AuthenticatedAbastecimentosRoute
   '/comunidade': typeof AuthenticatedComunidadeRoute
   '/conta-excluida': typeof AuthenticatedContaExcluidaRoute
+  '/contador-mei': typeof AuthenticatedContadorMeiRoute
   '/diagnostico': typeof AuthenticatedDiagnosticoRoute
   '/feed': typeof AuthenticatedFeedRoute
   '/feedback': typeof AuthenticatedFeedbackRoute
@@ -426,6 +434,7 @@ export interface FileRoutesByTo {
   '/abastecimentos': typeof AuthenticatedAbastecimentosRoute
   '/comunidade': typeof AuthenticatedComunidadeRoute
   '/conta-excluida': typeof AuthenticatedContaExcluidaRoute
+  '/contador-mei': typeof AuthenticatedContadorMeiRoute
   '/diagnostico': typeof AuthenticatedDiagnosticoRoute
   '/feed': typeof AuthenticatedFeedRoute
   '/feedback': typeof AuthenticatedFeedbackRoute
@@ -482,6 +491,7 @@ export interface FileRoutesById {
   '/_authenticated/abastecimentos': typeof AuthenticatedAbastecimentosRoute
   '/_authenticated/comunidade': typeof AuthenticatedComunidadeRoute
   '/_authenticated/conta-excluida': typeof AuthenticatedContaExcluidaRoute
+  '/_authenticated/contador-mei': typeof AuthenticatedContadorMeiRoute
   '/_authenticated/diagnostico': typeof AuthenticatedDiagnosticoRoute
   '/_authenticated/feed': typeof AuthenticatedFeedRoute
   '/_authenticated/feedback': typeof AuthenticatedFeedbackRoute
@@ -539,6 +549,7 @@ export interface FileRouteTypes {
     | '/abastecimentos'
     | '/comunidade'
     | '/conta-excluida'
+    | '/contador-mei'
     | '/diagnostico'
     | '/feed'
     | '/feedback'
@@ -592,6 +603,7 @@ export interface FileRouteTypes {
     | '/abastecimentos'
     | '/comunidade'
     | '/conta-excluida'
+    | '/contador-mei'
     | '/diagnostico'
     | '/feed'
     | '/feedback'
@@ -647,6 +659,7 @@ export interface FileRouteTypes {
     | '/_authenticated/abastecimentos'
     | '/_authenticated/comunidade'
     | '/_authenticated/conta-excluida'
+    | '/_authenticated/contador-mei'
     | '/_authenticated/diagnostico'
     | '/_authenticated/feed'
     | '/_authenticated/feedback'
@@ -808,6 +821,13 @@ declare module '@tanstack/react-router' {
       path: '/conta-excluida'
       fullPath: '/conta-excluida'
       preLoaderRoute: typeof AuthenticatedContaExcluidaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/contador-mei': {
+      id: '/_authenticated/contador-mei'
+      path: '/contador-mei'
+      fullPath: '/contador-mei'
+      preLoaderRoute: typeof AuthenticatedContadorMeiRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/diagnostico': {
@@ -1172,6 +1192,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAbastecimentosRoute: typeof AuthenticatedAbastecimentosRoute
   AuthenticatedComunidadeRoute: typeof AuthenticatedComunidadeRoute
   AuthenticatedContaExcluidaRoute: typeof AuthenticatedContaExcluidaRoute
+  AuthenticatedContadorMeiRoute: typeof AuthenticatedContadorMeiRoute
   AuthenticatedDiagnosticoRoute: typeof AuthenticatedDiagnosticoRoute
   AuthenticatedFeedRoute: typeof AuthenticatedFeedRoute
   AuthenticatedFeedbackRoute: typeof AuthenticatedFeedbackRoute
@@ -1197,6 +1218,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAbastecimentosRoute: AuthenticatedAbastecimentosRoute,
   AuthenticatedComunidadeRoute: AuthenticatedComunidadeRoute,
   AuthenticatedContaExcluidaRoute: AuthenticatedContaExcluidaRoute,
+  AuthenticatedContadorMeiRoute: AuthenticatedContadorMeiRoute,
   AuthenticatedDiagnosticoRoute: AuthenticatedDiagnosticoRoute,
   AuthenticatedFeedRoute: AuthenticatedFeedRoute,
   AuthenticatedFeedbackRoute: AuthenticatedFeedbackRoute,

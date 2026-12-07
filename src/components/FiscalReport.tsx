@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { Building2, UserRound, FileDown, Download, Loader2, Search } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -16,6 +17,7 @@ const classEntries = Object.entries(fiscalLabels) as [FiscalClass, string][];
 export function FiscalReport() {
   const [year, setYear] = useState(new Date().getFullYear());
   return <AppShell title="CNPJ e CPF" back="/financeiro">
+    <Link to="/contador-mei" className="ep-card mb-3 block border-primary/40 text-sm"><strong>Dúvidas sobre MEI?</strong> Pergunte ao Assistente MEI →</Link>
     <FiscalPeriod year={year} setYear={setYear} />
   </AppShell>;
 }
