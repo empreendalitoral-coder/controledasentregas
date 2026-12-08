@@ -190,6 +190,13 @@
       "when": 1796516349338,
       "tag": "0026_radar_alerta_apagar_por_funcao",
       "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1796690594958,
+      "tag": "0027_mei_perfil_das",
+      "breakpoints": true
     }
   ]
 }

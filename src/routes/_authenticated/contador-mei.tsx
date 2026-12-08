@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { usePremium } from "@/lib/premium";
 import { perguntarMeiFn } from "@/lib/contador-mei.functions";
+import { MeiPerfilPanel } from "@/components/MeiPerfilPanel";
 import type { MeiSource } from "@/lib/contador-mei";
 
 export const Route = createFileRoute("/_authenticated/contador-mei")({
@@ -55,6 +56,7 @@ function ContadorMei() {
   return <AppShell title="Assistente MEI" back="/mais">
     <div className="space-y-3 pb-4">
       <p className="text-xs text-muted-foreground">Orientação por IA com fontes oficiais. Não substitui um contador registrado em decisões importantes.</p>
+      <MeiPerfilPanel />
       {messages.length === 0 && <div className="grid gap-2">{SUGESTOES.map((s) => <Button key={s} variant="outline" className="h-auto justify-start whitespace-normal text-left" onClick={() => send(s)}>{s}</Button>)}</div>}
       {messages.map((m, i) => <div key={i} className={m.role === "user" ? "ml-8 rounded-2xl bg-primary px-4 py-2 text-primary-foreground" : "mr-4 ep-card"}>
         {m.role === "assistant" && <Bot className="mb-1 h-4 w-4 text-primary" />}
@@ -63,7 +65,7 @@ function ContadorMei() {
       </div>)}
       {ask.isPending && <p className="flex items-center gap-2 text-sm text-muted-foreground"><LoaderCircle className="h-4 w-4 animate-spin" />Consultando fontes oficiais…</p>}
       {erro && <p role="alert" className="text-sm text-destructive">{erro}</p>}
-      <label className="flex items-center justify-between gap-3 text-sm"><span>Usar meus números do ano no app</span><Switch checked={incluir} onCheckedChange={setIncluir} /></label>
+      <label className="flex items-center justify-between gap-3 text-sm"><span>Usar meus números e Perfil MEI</span><Switch checked={incluir} onCheckedChange={setIncluir} /></label>
       <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); send(text); }}>
         <Textarea value={text} onChange={(e) => setText(e.target.value)} maxLength={6000} placeholder="Pergunte sobre o seu MEI…" className="min-h-12" />
         <Button type="submit" size="icon" aria-label="Enviar" disabled={ask.isPending || !text.trim()}><Send className="h-4 w-4" /></Button>

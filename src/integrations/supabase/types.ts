@@ -995,6 +995,75 @@ export type Database = {
         }
         Relationships: []
       }
+      mei_das: {
+        Row: {
+          competencia: string
+          das_pago: boolean
+          receita_externa: number
+          updated_at: string
+          user_id: string
+          valor_das: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          competencia: string
+          das_pago?: boolean
+          receita_externa?: number
+          updated_at?: string
+          user_id: string
+          valor_das?: number | null
+        }
+        Update: {
+          competencia?: string
+          das_pago?: boolean
+          receita_externa?: number
+          updated_at?: string
+          user_id?: string
+          valor_das?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mei_das_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mei_perfil: {
+        Row: {
+          cnae: string | null
+          data_abertura: string | null
+          tipo: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cnae?: string | null
+          data_abertura?: string | null
+          tipo?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          cnae?: string | null
+          data_abertura?: string | null
+          tipo?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mei_perfil_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       metas_financeiras: {
         Row: {
           created_at: string

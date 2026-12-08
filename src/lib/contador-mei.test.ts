@@ -18,3 +18,20 @@ describe("Assistente MEI", () => {
     expect(meiMessageSchema.safeParse({ messages: [{ role: "assistant", content: "oi" }], year: 2026, includeFinancial: false }).success).toBe(false);
   });
 });
+
+import { meiLimiteAno, meiProfileContext } from "./contador-mei";
+describe("perfil MEI", () => {
+  it("limite comum de R$ 81 mil e proporcional no ano de abertura", () => {
+    expect(meiLimiteAno("comum", 2026, "2020-05-10").limite).toBe(81000);
+    expect(meiLimiteAno("comum", 2026, "2026-07-01")).toEqual({ limite: 40500, meses: 6 });
+    expect(meiLimiteAno("caminhoneiro", 2026, null).limite).toBe(251600);
+  });
+  it("lista DAS vencidos sem pagamento e soma receita fora do app", () => {
+    const ctx = meiProfileContext({ data_abertura: "2026-09-01", tipo: "comum", cnae: null },
+      [{ competencia: "2026-09", receita_externa: 1000, das_pago: true, valor_das: 80 }, { competencia: "2026-10", receita_externa: 500, das_pago: false, valor_das: null }],
+      2026, new Date(2026, 11, 8));
+    expect(ctx?.dasEmAberto).toEqual(["2026-10", "2026-11"]);
+    expect(ctx?.receitaForaDoApp).toBe(1500);
+    expect(ctx?.valorDasPago).toBe(80);
+  });
+});
