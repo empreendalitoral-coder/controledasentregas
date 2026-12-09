@@ -164,6 +164,7 @@
 - [x] Publicação solicitada em 06/12/2026 para meuentregapro.app; verificação básica de segurança sem achados no commit novo
 
 ## Assistente MEI Premium
+- [x] Incluir CNPJ e razão social no Perfil com os dados MEI existentes; salvamento e leitura após recarregar testados em conta temporária, DAS de R$ 80 preservado, celular/computador sem erros; 7 testes aprovados e políticas de acesso exclusivo do titular conferidas.
 - [ ] Criar conversa especializada com fontes oficiais e acesso Premium validado no servidor.
 - [ ] Conectar resumo fiscal do próprio motorista sem alterar cálculos ou registros.
 - [ ] Adicionar atalhos na Central Fiscal e em Mais; testar acesso e conversa.

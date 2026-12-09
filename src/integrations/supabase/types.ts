@@ -1034,7 +1034,9 @@ export type Database = {
       mei_perfil: {
         Row: {
           cnae: string | null
+          cnpj: string | null
           data_abertura: string | null
+          razao_social: string | null
           tipo: string
           updated_at: string
           user_id: string
@@ -1042,14 +1044,18 @@ export type Database = {
         ComputedFields: never
         Insert: {
           cnae?: string | null
+          cnpj?: string | null
           data_abertura?: string | null
+          razao_social?: string | null
           tipo?: string
           updated_at?: string
           user_id: string
         }
         Update: {
           cnae?: string | null
+          cnpj?: string | null
           data_abertura?: string | null
+          razao_social?: string | null
           tipo?: string
           updated_at?: string
           user_id?: string

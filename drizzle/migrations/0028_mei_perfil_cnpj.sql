@@ -1,0 +1,2 @@
+ALTER TABLE public.mei_perfil ADD COLUMN cnpj text CHECK (cnpj IS NULL OR cnpj ~ '^[A-Z0-9]{12}[0-9]{2}$'), ADD COLUMN razao_social text CHECK (razao_social IS NULL OR char_length(razao_social) <= 150);
+COMMENT ON COLUMN public.mei_perfil.cnpj IS 'Identificação privada do MEI, disponível somente ao proprietário pelas políticas existentes.';

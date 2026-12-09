@@ -37,3 +37,4 @@
 - Feed achievements are private presentation derived from the hydrated owner's worked-day records and existing delivery success helper; never expose financial records to other participants or persist client-awarded rewards.
 - Weekly ranking is opt-in per user (`ranking_participantes`) and read only via `get_weekly_ranking`, which returns first name, package count and delivery rate; never expose money or other financial fields to other participants.
 - Radar da Estrada alerts are read only via `get_radar_alertas` (first name, counts, own vote); a trigger fixes 3h expiry and rate limits, so clients cannot extend alerts or expose author IDs.
+- Profile and MEI assistant share the owner-scoped MEI editor; profile-only saves never write monthly DAS, preventing duplicated company data or overwriting tax records.

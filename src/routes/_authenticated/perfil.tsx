@@ -16,6 +16,8 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { MeiPerfilPanel } from "@/components/MeiPerfilPanel";
+import { usePremium } from "@/lib/premium";
 
 export const Route = createFileRoute("/_authenticated/perfil")({
   head: () => ({
@@ -47,6 +49,7 @@ let draftOwnerId: string | null = null;
 
 function PerfilPage() {
   const state = useFullStore();
+  const premium = usePremium();
   const nav = useNavigate();
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -235,6 +238,14 @@ function PerfilPage() {
           {saving ? "Salvando…" : "Salvar alterações"}
         </Button>
       </form>
+
+      <section className="mt-5">
+        {premium.loading ? <p className="text-sm text-muted-foreground">Carregando seu MEI…</p> : premium.ativo ? <MeiPerfilPanel showDas={false} initiallyOpen /> : <div className="ep-card space-y-3">
+          <h2 className="font-semibold">Meu MEI</h2>
+          <p className="text-sm text-muted-foreground">CNPJ e dados privados da sua empresa no Premium.</p>
+          <Button asChild variant="outline"><Link to="/premium">Ver Premium</Link></Button>
+        </div>}
+      </section>
 
       <Link
         to="/perfil/notificacoes"
