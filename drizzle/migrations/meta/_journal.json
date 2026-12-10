@@ -204,6 +204,13 @@
       "when": 1796779092556,
       "tag": "0028_mei_perfil_cnpj",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1796872123192,
+      "tag": "0029_community_suspension_and_cron_cleanup",
+      "breakpoints": true
     }
   ]
 }

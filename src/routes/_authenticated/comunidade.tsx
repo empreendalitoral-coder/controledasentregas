@@ -131,7 +131,7 @@ function CommunityPage() {
       supabase.rpc("get_community_messages", { _room: roomRef.current }),
     ]);
     if (!mountedRef.current) return;
-    if (error) toast.error("Não foi possível carregar a Comunidade.");
+    if (error) toast.error(readCommunityError(error.message));
     setAccepted(Boolean(member?.rules_accepted_at));
     setAnonymousEnabled(Boolean(member?.anonymous_enabled) && accessStatus.premium_valid);
     setRulesOpen(!member?.rules_accepted_at);

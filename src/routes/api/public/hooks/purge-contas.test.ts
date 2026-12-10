@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ from: vi.fn(), deleteUser: vi.fn() }));
 vi.mock("@tanstack/react-router", () => ({ createFileRoute: () => (options: unknown) => options }));
-vi.mock("@/lib/cron-auth.server", () => ({ assertCronRequest: async () => null }));
+vi.mock("@/integrations/supabase/cron-auth", () => ({ authenticateCronRequest: async () => null }));
 vi.mock("@/integrations/supabase/client.server", () => ({ supabaseAdmin: { from: mocks.from, auth: { admin: { deleteUser: mocks.deleteUser } } } }));
 import { Route } from "./purge-contas";
 

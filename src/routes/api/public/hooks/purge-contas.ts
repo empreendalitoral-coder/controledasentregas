@@ -4,20 +4,16 @@ import { createFileRoute } from "@tanstack/react-router";
  * Rota chamada por pg_cron diariamente para apagar em definitivo contas
  * cujo período de 30 dias de exclusão já venceu.
  *
- * Autenticação: header `x-cron-secret` com o token privado de servidor.
+ * Autenticação: tarefa agendada gerenciada (authenticateCronRequest).
  * O corpo pode ser vazio.
  */
 export const Route = createFileRoute("/api/public/hooks/purge-contas")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const { assertCronRequest } = await import("@/lib/cron-auth.server");
-        // Accept the legacy private credential during migration, then the managed schedule credential.
-        if (await assertCronRequest(request)) {
-          const { authenticateCronRequest } = await import("@/integrations/supabase/cron-auth");
-          const authFailure = await authenticateCronRequest(request);
-          if (authFailure) return authFailure;
-        }
+        const { authenticateCronRequest } = await import("@/integrations/supabase/cron-auth");
+        const authFailure = await authenticateCronRequest(request);
+        if (authFailure) return authFailure;
 
 
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

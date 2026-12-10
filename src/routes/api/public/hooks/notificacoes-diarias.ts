@@ -3,19 +3,15 @@ import { createFileRoute } from "@tanstack/react-router";
 /**
  * Endpoint chamado por pg_cron diariamente às 08:00 BRT (11:00 UTC).
  * Varre todos os tipos com `scan()` no registry e dispara envios para os eventos encontrados.
- * Autenticação: header `x-cron-secret` com o token privado de servidor.
+ * Autenticação: tarefa agendada gerenciada (authenticateCronRequest).
  */
 export const Route = createFileRoute("/api/public/hooks/notificacoes-diarias")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const { assertCronRequest } = await import("@/lib/cron-auth.server");
-        // Accept the legacy private credential during migration, then the managed schedule credential.
-        if (await assertCronRequest(request)) {
-          const { authenticateCronRequest } = await import("@/integrations/supabase/cron-auth");
-          const authFailure = await authenticateCronRequest(request);
-          if (authFailure) return authFailure;
-        }
+        const { authenticateCronRequest } = await import("@/integrations/supabase/cron-auth");
+        const authFailure = await authenticateCronRequest(request);
+        if (authFailure) return authFailure;
 
 
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
