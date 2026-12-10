@@ -6,6 +6,7 @@ import { DeliveryAchievements } from "@/components/DeliveryAchievements";
 import { DeliveryStatusCard } from "@/components/DeliveryStatusCard";
 import { WeeklyRanking } from "@/components/WeeklyRanking";
 import { RoadRadar } from "@/components/RoadRadar";
+import { RouteCheckin } from "@/components/RouteCheckin";
 
 export const Route = createFileRoute("/_authenticated/feed")({
   head: () => ({
@@ -42,6 +43,7 @@ function FeedPage() {
         </div>
         <span className="text-primary">›</span>
       </Link>
+      <RouteCheckin />
       <RoadRadar />
       <WeeklyRanking />
       <DeliveryStatusCard />

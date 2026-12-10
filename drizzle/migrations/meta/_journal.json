@@ -218,6 +218,13 @@
       "when": 1796872255001,
       "tag": "0030_feed_own_content_requires_access",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1796873411328,
+      "tag": "0031_radar_checkin_parceiros",
+      "breakpoints": true
     }
   ]
 }

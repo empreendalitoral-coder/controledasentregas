@@ -1431,6 +1431,42 @@ export type Database = {
           },
         ]
       }
+      radar_checkins: {
+        Row: {
+          bairro: string | null
+          created_at: string
+          expires_at: string
+          lat: number
+          lng: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          bairro?: string | null
+          created_at?: string
+          expires_at?: string
+          lat: number
+          lng: number
+          user_id: string
+        }
+        Update: {
+          bairro?: string | null
+          created_at?: string
+          expires_at?: string
+          lat?: number
+          lng?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "radar_checkins_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       radar_confirmacoes: {
         Row: {
           alerta_id: string
@@ -1887,6 +1923,10 @@ export type Database = {
         Args: { _approve: boolean; _id: string; _reason: string }
         Returns: undefined
       }
+      fazer_checkin: {
+        Args: { _bairro: string; _lat: number; _lng: number }
+        Returns: string
+      }
       get_community_access_status: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -1962,6 +2002,19 @@ export type Database = {
           tipo: string
         }[]
       }
+      get_radar_parceiros: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          bairro: string
+          direcao: number
+          distancia_km: number
+          foto: string
+          is_own: boolean
+          meu_expira: string
+          minutos: number
+          nome: string
+        }[]
+      }
       get_referral_wallet: { Args: Record<PropertyKey, never>; Returns: Json }
       get_weekly_ranking: {
         Args: { _estado: string }
@@ -2001,6 +2054,7 @@ export type Database = {
         Returns: string
       }
       restore_entrega_pro_backup: { Args: { _backup: Json }; Returns: Json }
+      sair_checkin: { Args: Record<PropertyKey, never>; Returns: undefined }
       set_community_anonymous: { Args: { _enabled: boolean }; Returns: boolean }
       solicitar_exclusao_conta: { Args: { _motivo?: string }; Returns: string }
     }

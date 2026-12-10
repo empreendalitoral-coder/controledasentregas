@@ -38,3 +38,4 @@
 - Weekly ranking is opt-in per user (`ranking_participantes`) and read only via `get_weekly_ranking`, which returns first name, package count and delivery rate; never expose money or other financial fields to other participants.
 - Radar da Estrada alerts are read only via `get_radar_alertas` (first name, counts, own vote); a trigger fixes 3h expiry and rate limits, so clients cannot extend alerts or expose author IDs.
 - Profile and MEI assistant share the owner-scoped MEI editor; profile-only saves never write monthly DAS, preventing duplicated company data or overwriting tax records.
+- Route check-in stores only ~1 km rounded coordinates via `fazer_checkin` and is read only through `get_radar_parceiros` (first name, photo, bairro, rounded km, 8-way direction); never expose coordinates, to protect drivers' cargo.
