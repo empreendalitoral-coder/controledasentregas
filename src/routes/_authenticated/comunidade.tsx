@@ -29,7 +29,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 import { compressImage } from "@/lib/compress-image";
-import { Ban, Camera, Crown, X, Flag, LoaderCircle, Lock, MessageCircle, MoreVertical, Reply, Send, ShieldCheck, ShieldX, Trash2, UserRound } from "lucide-react";
+import { Ban, Camera, Crown, ImagePlus, X, Flag, LoaderCircle, Lock, MessageCircle, MoreVertical, Reply, Send, ShieldCheck, ShieldX, Trash2, UserRound } from "lucide-react";
 import { toast } from "sonner";
 import { PrivatePhoto } from "@/components/PrivatePhoto";
 
@@ -99,6 +99,8 @@ function CommunityPage() {
   const [room, setRoom] = useState("BR");
   const roomRef = useRef("BR");
   const fileRef = useRef<HTMLInputElement>(null);
+  const cameraRef = useRef<HTMLInputElement>(null);
+  const [photoMenuOpen, setPhotoMenuOpen] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
   const mountedRef = useRef(false);
 
@@ -211,6 +213,7 @@ function CommunityPage() {
     setPhoto(null);
     setPhotoPreview(null);
     if (fileRef.current) fileRef.current.value = "";
+    if (cameraRef.current) cameraRef.current.value = "";
   }
 
   async function pickPhoto(file: File | undefined) {
@@ -224,6 +227,7 @@ function CommunityPage() {
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Não foi possível usar esta foto.");
       if (fileRef.current) fileRef.current.value = "";
+      if (cameraRef.current) cameraRef.current.value = "";
     } finally {
       setPreparingPhoto(false);
     }
@@ -374,13 +378,22 @@ function CommunityPage() {
           )}
           <div className="flex items-end gap-2">
             <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(event) => void pickPhoto(event.target.files?.[0])} />
-            <Button type="button" variant="ghost" size="icon" className="size-11 shrink-0" disabled={sending || preparingPhoto || Boolean(photo)} onClick={() => {
-              if (!access?.premium_valid && !access?.is_admin) {
+            <input ref={cameraRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={(event) => void pickPhoto(event.target.files?.[0])} />
+            <DropdownMenu open={photoMenuOpen} onOpenChange={(open) => {
+              if (open && !access?.premium_valid && !access?.is_admin) {
                 toast("Envio de fotos é exclusivo para assinantes Premium.", { action: { label: "Ver planos", onClick: () => { window.location.href = "/premium"; } } });
                 return;
               }
-              fileRef.current?.click();
-            }} aria-label="Adicionar foto">{preparingPhoto ? <LoaderCircle className="animate-spin" /> : <Camera />}</Button>
+              setPhotoMenuOpen(open);
+            }}>
+              <DropdownMenuTrigger asChild>
+                <Button type="button" variant="ghost" size="icon" className="size-11 shrink-0" disabled={sending || preparingPhoto || Boolean(photo)} aria-label="Adicionar foto">{preparingPhoto ? <LoaderCircle className="animate-spin" /> : <Camera />}</Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start">
+                <DropdownMenuItem onSelect={() => cameraRef.current?.click()}><Camera />Tirar foto</DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => fileRef.current?.click()}><ImagePlus />Galeria</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <Textarea aria-label="Mensagem" value={content} onChange={(event) => setContent(event.target.value)} maxLength={500} rows={1} placeholder="Escreva uma mensagem…" className="max-h-32 min-h-11 resize-none rounded-lg bg-card text-sm" />
             <Button size="icon" className="size-11 shrink-0" disabled={sending || preparingPhoto || (!content.trim() && !photo)} onClick={() => void sendMessage()} aria-label="Enviar mensagem">{sending ? <LoaderCircle className="animate-spin" /> : <Send />}</Button>
           </div>
