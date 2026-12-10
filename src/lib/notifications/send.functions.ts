@@ -309,6 +309,15 @@ export const dispatchNotificationFn = createServerFn({ method: "POST" })
         .maybeSingle();
     if (roleError) throw new Error(roleError.message);
     if (!adminRow) throw new Error("forbidden");
+    // The role row alone is not enough: the sender must also be an active administrator.
+    const { data: activeAdmin, error: activeError } = await context.supabase
+      .from("administradores")
+      .select("id")
+      .eq("user_id", context.userId)
+      .eq("ativo", true)
+      .maybeSingle();
+    if (activeError) throw new Error(activeError.message);
+    if (!activeAdmin) throw new Error("forbidden");
     const admin = await loadAdmin();
     return dispatchNotification(admin, data);
   });

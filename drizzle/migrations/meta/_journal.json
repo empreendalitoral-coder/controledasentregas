@@ -211,6 +211,13 @@
       "when": 1796872123192,
       "tag": "0029_community_suspension_and_cron_cleanup",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1796872255001,
+      "tag": "0030_feed_own_content_requires_access",
+      "breakpoints": true
     }
   ]
 }
