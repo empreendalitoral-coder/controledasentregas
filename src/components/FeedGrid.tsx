@@ -193,6 +193,7 @@ function Composer({ open, onOpenChange, userId, onPosted }: { open: boolean; onO
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const cameraRef = useRef<HTMLInputElement>(null);
 
   function reset() { if (preview) URL.revokeObjectURL(preview); setPhoto(null); setPreview(null); setText(""); }
 
@@ -225,10 +226,17 @@ function Composer({ open, onOpenChange, userId, onPosted }: { open: boolean; onO
       <DialogContent>
         <DialogHeader><DialogTitle>Publicar meu dia a dia</DialogTitle><DialogDescription>A publicação dura 24 horas e é apagada na próxima limpeza por hora. Nunca mostre etiquetas, nomes ou dados de clientes. Links não são permitidos.</DialogDescription></DialogHeader>
         <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => void pick(e.target.files?.[0])} />
+        <input ref={cameraRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={(e) => void pick(e.target.files?.[0])} />
         {preview ? (
           <div className="relative"><img src={preview} alt="Prévia da foto" className="max-h-72 w-full rounded-md object-cover" /><Button size="icon" variant="secondary" className="absolute right-2 top-2" aria-label="Remover foto" onClick={() => { if (preview) URL.revokeObjectURL(preview); setPhoto(null); setPreview(null); }}><X /></Button></div>
         ) : (
-          <button type="button" onClick={() => fileRef.current?.click()} className="grid aspect-video w-full place-items-center rounded-md border border-dashed border-border text-muted-foreground"><span className="flex flex-col items-center gap-2 text-sm"><Camera className="size-7 text-primary" />Escolher ou tirar foto</span></button>
+          <div className="grid aspect-video w-full place-items-center rounded-md border border-dashed border-border text-muted-foreground">
+            <span className="flex flex-col items-center gap-2 text-sm"><Camera className="size-7 text-primary" />Escolher ou tirar foto</span>
+            <div className="mt-3 flex w-full max-w-xs gap-2">
+              <Button type="button" variant="secondary" className="flex-1" onClick={() => cameraRef.current?.click()}><Camera />Tirar foto</Button>
+              <Button type="button" variant="outline" className="flex-1" onClick={() => fileRef.current?.click()}>Galeria</Button>
+            </div>
+          </div>
         )}
         <Textarea value={text} onChange={(e) => setText(e.target.value)} maxLength={1000} placeholder="Como foi a rota hoje?" rows={3} />
         <DialogFooter><Button className="w-full" disabled={busy || !photo} onClick={() => void publish()}>{busy ? <LoaderCircle className="animate-spin" /> : <Send />}Publicar</Button></DialogFooter>
