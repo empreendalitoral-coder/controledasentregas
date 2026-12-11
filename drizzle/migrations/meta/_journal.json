@@ -225,6 +225,13 @@
       "when": 1796873411328,
       "tag": "0031_radar_checkin_parceiros",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1796959635934,
+      "tag": "0032_restrict_internal_database_functions",
+      "breakpoints": true
     }
   ]
 }
