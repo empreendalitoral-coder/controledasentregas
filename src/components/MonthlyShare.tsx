@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Download, Loader2, Share2 } from "lucide-react";
 import { toast } from "sonner";
@@ -37,7 +37,7 @@ export function MonthlyShare({
   const referral = useQuery({ ...referralQuery, enabled: open });
   const code = referral.data?.wallet.code;
   const link = referralLandingLink(code);
-  const metrics = monthlyShareMetrics(resumo);
+  const metrics = useMemo(() => monthlyShareMetrics(resumo), [resumo]);
   const waitingForReferral = referral.isFetching;
 
   useEffect(() => {
@@ -59,19 +59,7 @@ export function MonthlyShare({
       cancelled = true;
       if (localUrl) URL.revokeObjectURL(localUrl);
     };
-  }, [
-    open,
-    period,
-    metrics.entregas,
-    metrics.taxa,
-    metrics.lucro,
-    metrics.dias,
-    metrics.km,
-    showProfit,
-    link,
-    waitingForReferral,
-    retry,
-  ]);
+  }, [open, period, metrics, showProfit, link, waitingForReferral, retry]);
 
   async function share() {
     if (!image || busy) return;
