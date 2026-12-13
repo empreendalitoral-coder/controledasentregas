@@ -1,5 +1,11 @@
 # Diagnóstico do aplicativo
 
+## Avisos selecionados — 13/12/2026
+- [x] Aplicar restrições de suspensão na leitura de posts, comentários, curtidas e fotos e na criação de curtidas, sem ampliar permissões existentes.
+- [x] Testar as políticas em PostgreSQL isolado: oito testes de suspensão, acesso ativo, moderação, visitantes e preservação de restrições; 127 testes aprovados. Cinco políticas restritivas confirmadas no Lovable Cloud; nove avisos selecionados marcados como corrigidos. Nenhuma suspensão real foi alterada e nenhum teste no aparelho foi realizado.
+- [ ] Dois avisos de ranking: aguardam escolha do proprietário sobre comprovação dos lançamentos; não alterar o histórico financeiro nem excluir participantes automaticamente.
+- [ ] Dois avisos de mensagens administrativas: aguardam confirmação sobre limitar envios; manter o recurso existente e não ignorar os avisos.
+
 ## Card de Status estilo FIFA
 - [x] Calcular pacotes e taxa da semana e patente pelas entregas concluídas, sem valores financeiros.
 - [x] Criar imagem vertical com foto opcional, QR Code de indicação, compartilhamento nativo e download.
