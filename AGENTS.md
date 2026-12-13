@@ -39,3 +39,4 @@
 - Radar da Estrada alerts are read only via `get_radar_alertas` (first name, counts, own vote); a trigger fixes 3h expiry and rate limits, so clients cannot extend alerts or expose author IDs.
 - Profile and MEI assistant share the owner-scoped MEI editor; profile-only saves never write monthly DAS, preventing duplicated company data or overwriting tax records.
 - Route check-in stores only ~1 km rounded coordinates via `fazer_checkin` and is read only through `get_radar_parceiros` (first name, photo, bairro, rounded km, 8-way direction); never expose coordinates, to protect drivers' cargo.
+- Android native tooling uses Capacitor 9 with Node 24+; keep core, CLI, Android and plugins on compatible majors and test debug/release generation after upgrades, since native packages do not change the web runtime.

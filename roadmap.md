@@ -56,7 +56,7 @@
 - [x] Corrigir a legibilidade das opções não selecionadas em PIX e Fluxo de Caixa e conferir as telas no celular.
 - [x] Repetir 119 testes, checagem de tipos e compilação; testar criação/exclusão de PIX, diagnóstico e geração da imagem mensal com conta temporária, removendo os registros do teste.
 - [x] Repetir a verificação básica de segurança — nenhum achado; avisos restantes do banco são funções autenticadas necessárias, tabelas acessadas só por funções e recomendações de desempenho.
-- [ ] Migrar a ferramenta Android da versão 8 para a 9 para eliminar os avisos de pacotes — aguarda decisão do usuário porque exige atualização principal e testes de geração do app.
+- [ ] Migrar a ferramenta Android da versão 8 para a 9 — autorizado em 13/12/2026; atualizar pacotes e componentes nativos, testar a geração do app e repetir a verificação de dependências.
 
 # Varredura de erros
 
