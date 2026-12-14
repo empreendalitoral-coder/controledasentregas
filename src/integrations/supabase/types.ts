@@ -1504,6 +1504,73 @@ export type Database = {
           },
         ]
       }
+      radar_sos: {
+        Row: {
+          created_at: string
+          detalhe: string | null
+          expires_at: string
+          tipo: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          detalhe?: string | null
+          expires_at?: string
+          tipo: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          detalhe?: string | null
+          expires_at?: string
+          tipo?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "radar_sos_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      radar_sos_ajudas: {
+        Row: {
+          created_at: string
+          helper_id: string
+          sos_user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          helper_id: string
+          sos_user_id: string
+        }
+        Update: {
+          created_at?: string
+          helper_id?: string
+          sos_user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "radar_sos_ajudas_helper_id_fkey"
+            columns: ["helper_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "radar_sos_ajudas_sos_user_id_fkey"
+            columns: ["sos_user_id"]
+            isOneToOne: false
+            referencedRelation: "radar_sos"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
       ranking_participantes: {
         Row: {
           created_at: string
@@ -1923,6 +1990,7 @@ export type Database = {
         Args: { _approve: boolean; _id: string; _reason: string }
         Returns: undefined
       }
+      encerrar_sos: { Args: Record<PropertyKey, never>; Returns: undefined }
       fazer_checkin: {
         Args: { _bairro: string; _lat: number; _lng: number }
         Returns: string
@@ -2015,6 +2083,23 @@ export type Database = {
           nome: string
         }[]
       }
+      get_radar_sos: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          ajudantes: number
+          bairro: string
+          detalhe: string
+          direcao: number
+          distancia_km: number
+          foto: string
+          id: string
+          is_own: boolean
+          minutos: number
+          nome: string
+          tipo: string
+          vou_ajudar: boolean
+        }[]
+      }
       get_referral_wallet: { Args: Record<PropertyKey, never>; Returns: Json }
       get_weekly_ranking: {
         Args: { _estado: string }
@@ -2034,6 +2119,7 @@ export type Database = {
         Args: { _action: string; _message_id: string; _reason: string }
         Returns: undefined
       }
+      pedir_sos: { Args: { _detalhe: string; _tipo: string }; Returns: string }
       radar_alerta_ativo: { Args: { _alerta: string }; Returns: boolean }
       record_site_visit: { Args: { _visitor: string }; Returns: undefined }
       refund_referral_payment: {
@@ -2057,6 +2143,7 @@ export type Database = {
       sair_checkin: { Args: Record<PropertyKey, never>; Returns: undefined }
       set_community_anonymous: { Args: { _enabled: boolean }; Returns: boolean }
       solicitar_exclusao_conta: { Args: { _motivo?: string }; Returns: string }
+      vou_ajudar_sos: { Args: { _id: string }; Returns: undefined }
     }
     Enums: {
       app_role: "admin" | "user"
