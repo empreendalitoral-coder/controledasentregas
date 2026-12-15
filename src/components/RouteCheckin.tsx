@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { SosParceria } from "@/components/SosParceria";
 
 type Parceiro = { nome: string; foto: string | null; bairro: string | null; distancia_km: number; direcao: number; minutos: number; is_own: boolean; meu_expira: string | null };
 const DIR = ["N", "NE", "L", "SE", "S", "SO", "O", "NO"];
@@ -114,6 +115,7 @@ export function RouteCheckin() {
               </li>
             ))}
           </ul>
+          <SosParceria />
           <Button variant="outline" size="sm" className="mt-3 w-full" onClick={() => void sair()}>
             <LogOut className="mr-2 size-4" /> Sair do radar
           </Button>
