@@ -187,5 +187,5 @@
 ## Publicação da página Conheça — 16/12/2026
 - [x] Confirmar que o endereço público ainda entrega a apresentação anterior apesar do commit publicado registrado.
 - [x] Separar a apresentação da página em um módulo próprio, preservando endereço, indicação, preços e conteúdo.
-- [ ] Conferir a prévia e republicar.
-- [ ] Confirmar no endereço público a seção de novidades antes das telas; depende da implantação servir a versão salva.
+- [x] Conferir a prévia e republicar; checagem de código aprovada.
+- [x] Confirmar no endereço público a seção de novidades antes das telas; navegador em 360 × 651 confirmou os seis recursos e SOS no início em https://meuentregapro.app/conheca.
