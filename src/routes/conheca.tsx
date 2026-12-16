@@ -56,15 +56,15 @@ const RECURSOS = [
   { icon: Building2, t: "Separação CNPJ (MEI) e CPF", d: "Relatório que separa o que é do trabalho e o que é pessoal, em PDF e planilha." },
   { icon: ScanLine, t: "Leitor de notas e recibos", d: "Fotografe o recibo: o app lê, organiza a despesa e você só confere." },
   { icon: Target, t: "Central financeira e metas", d: "Contas fixas, cartões, Pix, fluxo de caixa e metas de economia." },
-  { icon: Camera, t: "Feed da Estrada", d: "Poste fotos do seu dia e ganhe selos de 100, 500 e 1.000 entregas." },
-  { icon: MessagesSquare, t: "Bate-papo por estado", d: "Salas da sua região para trocar dicas de rota e base, com moderação." },
+  { icon: Camera, t: "Feed da Estrada", d: "Tire uma foto direto pela câmera ou escolha da galeria. Compartilhe sua rota em posts que somem após 24 horas e veja seus selos de conquista." },
+  { icon: MessagesSquare, t: "Bate-papo por estado", d: "Converse com colegas da sua região, com moderação. No Premium, envie fotos pela câmera ou galeria e escolha conversar anonimamente." },
   { icon: Gift, t: "Indique e ganhe", d: "5% da primeira assinatura de quem você indicar, por Pix ou desconto." },
-  { icon: Siren, t: "SOS Parceria", d: "Pneu furado ou pane? Peça ajuda a parceiros a até 15 km com um toque." },
-  { icon: MapPin, t: "Check-in da Rota", d: "Veja parceiros por perto no radar, com localização aproximada para proteger sua carga." },
-  { icon: Radar, t: "Radar da Estrada", d: "Alertas de blitz, trânsito e perigo no seu estado, que somem em 3 horas." },
-  { icon: Trophy, t: "Ranking da semana", d: "Dispute com entregadores do seu estado pela melhor taxa de entrega, sem mostrar valores." },
-  { icon: IdCard, t: "Card de Status", d: "Seu card estilo FIFA da semana, mês, ano e trajetória para postar nas redes." },
-  { icon: Bot, t: "Assistente MEI", d: "Tire dúvidas sobre DAS, limite de faturamento e declaração do seu MEI." },
+  { icon: Siren, t: "SOS Parceria", d: "Após fazer check-in, peça apoio por pneu furado, bateria, pane seca ou outro problema. Parceiros a até 15 km podem tocar em “Vou ajudar”. O pedido dura até 2 horas ou até você encerrar." },
+  { icon: MapPin, t: "Check-in da Rota", d: "Entre no radar por até 4 horas e veja parceiros a até 30 km. Só aparecem bairro opcional, direção e distância aproximada, nunca sua localização exata." },
+  { icon: Radar, t: "Radar da Estrada", d: "Compartilhe alertas de galpão travado, chuva, trânsito, atenção na rota e fiscalização no seu estado. Os colegas confirmam a situação e os avisos somem em 3 horas." },
+  { icon: Trophy, t: "Ranking da semana", d: "Participe se quiser: a partir de 50 pacotes na semana, compare sua taxa de entrega com colegas do estado. Usa os registros informados pelos entregadores, sem mostrar dinheiro." },
+  { icon: IdCard, t: "Card de Status", d: "Compartilhe sua patente, entregas e taxa em um card da semana, mês ou ano, sem revelar ganhos. A Trajetória libera após mais de 1 ano de lançamentos." },
+  { icon: Bot, t: "Assistente MEI", d: "Exclusivo do Premium: tire dúvidas sobre DAS, limite de faturamento e declaração do MEI. Organize CNPJ e dados da empresa, acessíveis somente na sua conta. A IA orienta, mas não substitui um contador." },
   { icon: ShieldCheck, t: "Backup dos seus dados", d: "Exporte e restaure seus registros se trocar de celular." },
 ];
 
@@ -138,7 +138,8 @@ function Conheca() {
       </section>
 
       <section className="mx-auto max-w-3xl px-5 pb-12">
-        <h2 className="text-center text-2xl font-bold">E ainda tem mais</h2>
+        <h2 className="text-center text-2xl font-bold">Muito além do controle financeiro</h2>
+        <p className="mt-2 text-center text-sm text-muted-foreground">Conheça também as novidades para sua rota, sua comunidade e seu MEI.</p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           {RECURSOS.filter((r) => !["Lançamento do dia", "Conferência de quinzenas", "Abastecimentos", "Central financeira e metas"].includes(r.t)).map(({ icon: I, t, d }) => (
             <div key={t} className="flex gap-3 rounded-xl border border-border bg-card p-4">
@@ -147,6 +148,7 @@ function Conheca() {
             </div>
           ))}
         </div>
+        <p className="mt-4 text-center text-xs text-muted-foreground">O SOS depende de parceiros disponíveis e não garante atendimento nem substitui serviços de emergência. Use o app somente quando estiver parado em segurança.</p>
       </section>
 
       <section className="mx-auto max-w-xl px-5 pb-16">
