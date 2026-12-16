@@ -183,3 +183,9 @@
 - [ ] Criar conversa especializada com fontes oficiais e acesso Premium validado no servidor.
 - [ ] Conectar resumo fiscal do próprio motorista sem alterar cálculos ou registros.
 - [ ] Adicionar atalhos na Central Fiscal e em Mais; testar acesso e conversa.
+
+## Publicação da página Conheça — 16/12/2026
+- [x] Confirmar que o endereço público ainda entrega a apresentação anterior apesar do commit publicado registrado.
+- [x] Separar a apresentação da página em um módulo próprio, preservando endereço, indicação, preços e conteúdo.
+- [ ] Conferir a prévia e republicar.
+- [ ] Confirmar no endereço público a seção de novidades antes das telas; depende da implantação servir a versão salva.
