@@ -89,9 +89,23 @@ function Conheca() {
       <section className="mx-auto max-w-xl px-5 pb-12 pt-6 text-center">
         <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-primary">Para entregadores de porta a porta</p>
         <h1 className="text-3xl font-extrabold leading-tight sm:text-4xl">Seu dinheiro das entregas organizado em um só app</h1>
-        <p className="mt-4 text-muted-foreground">Lance o dia em segundos e saiba quanto realmente sobra depois do combustível, manutenção e despesas.</p>
+        <p className="mt-4 text-muted-foreground">Controle seus ganhos, encontre parceiros no radar, peça apoio com o SOS e compartilhe suas conquistas. Tudo em um só app para sua rota.</p>
         <div className="mt-6"><Cta>Testar 3 dias grátis</Cta></div>
         <p className="mt-2 text-xs text-muted-foreground">Sem cartão de crédito</p>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-5 pb-12" aria-labelledby="novidades-conheca">
+        <p className="text-center text-xs font-semibold uppercase tracking-widest text-primary">Novidades do Entrega Pro</p>
+        <h2 id="novidades-conheca" className="mt-2 text-center text-2xl font-bold">Mais parceria e conquistas na sua rota</h2>
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          {RECURSOS.filter((r) => ["SOS Parceria", "Check-in da Rota", "Radar da Estrada", "Ranking da semana", "Card de Status", "Assistente MEI"].includes(r.t)).map(({ icon: I, t, d }) => (
+            <div key={t} className="flex gap-3 rounded-xl border border-primary/30 bg-card p-4">
+              <I className="mt-0.5 size-5 shrink-0 text-primary" />
+              <div className="min-w-0"><h3 className="font-semibold">{t}</h3><p className="text-sm text-muted-foreground">{d}</p></div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 text-center text-xs text-muted-foreground">O SOS depende de parceiros disponíveis e não garante atendimento nem substitui serviços de emergência. Use o app somente quando estiver parado em segurança.</p>
       </section>
 
       <section className="mx-auto max-w-xl px-5 pb-12">
@@ -141,14 +155,13 @@ function Conheca() {
         <h2 className="text-center text-2xl font-bold">Muito além do controle financeiro</h2>
         <p className="mt-2 text-center text-sm text-muted-foreground">Conheça também as novidades para sua rota, sua comunidade e seu MEI.</p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          {RECURSOS.filter((r) => !["Lançamento do dia", "Conferência de quinzenas", "Abastecimentos", "Central financeira e metas"].includes(r.t)).map(({ icon: I, t, d }) => (
+          {RECURSOS.filter((r) => !["Lançamento do dia", "Conferência de quinzenas", "Abastecimentos", "Central financeira e metas", "SOS Parceria", "Check-in da Rota", "Radar da Estrada", "Ranking da semana", "Card de Status", "Assistente MEI"].includes(r.t)).map(({ icon: I, t, d }) => (
             <div key={t} className="flex gap-3 rounded-xl border border-border bg-card p-4">
               <I className="mt-0.5 size-5 shrink-0 text-primary" />
               <div><p className="font-semibold">{t}</p><p className="text-sm text-muted-foreground">{d}</p></div>
             </div>
           ))}
         </div>
-        <p className="mt-4 text-center text-xs text-muted-foreground">O SOS depende de parceiros disponíveis e não garante atendimento nem substitui serviços de emergência. Use o app somente quando estiver parado em segurança.</p>
       </section>
 
       <section className="mx-auto max-w-xl px-5 pb-16">
