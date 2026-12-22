@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { selectWorkRevenue, type WorkRevenueBasis } from "./financial-source";
+import { receivedWorkDate } from "./fiscal";
 
 export type UnifiedRow = {
   id: string;
@@ -116,8 +117,8 @@ export async function loadFinanceiroUnificado(opt: AggregateOptions = {}): Promi
 
   // Recebimentos (quinzenais/mensais) — só os efetivamente recebidos
   for (const r of rec.data ?? []) {
-    if (r.status !== "recebido" || !r.valor_recebido) continue;
-    const data = (r.data_recebimento || r.data_pagamento) as string;
+    const data = receivedWorkDate(r);
+    if (!data) continue;
     if (!inRange(data, opt)) continue;
     rows.push({
       id: `rec-${r.id}`,

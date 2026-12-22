@@ -1,4 +1,17 @@
 import type { UnifiedRow } from "./financeiro-aggregate";
+import { z } from "zod";
+
+export const CNPJ_SALE_CATEGORY = "Vendas avulsas CNPJ";
+export const cnpjSaleSchema = z.object({
+  data: z.iso.date(),
+  valor: z.number().finite().positive("Informe um valor maior que zero.").max(999999999.99),
+  descricao: z.string().trim().min(1, "Informe a descrição da venda.").max(150),
+});
+
+export function receivedWorkDate(receipt: { status: string | null; data_recebimento: string | null; valor_recebido: number | null }) {
+  return receipt.status === "recebido" && receipt.valor_recebido != null && receipt.valor_recebido > 0 && receipt.data_recebimento
+    ? receipt.data_recebimento : null;
+}
 
 export const fiscalLabels = {
   cnpj: "CNPJ · MEI",
@@ -8,6 +21,7 @@ export type FiscalClass = keyof typeof fiscalLabels;
 export type FiscalRow = UnifiedRow & { classification: FiscalClass };
 
 export function automaticFiscalClass(row: UnifiedRow): FiscalClass {
+  if (row.origem === "fluxo_manual" && row.tipo === "entrada" && row.categoria === CNPJ_SALE_CATEGORY) return "cnpj";
   switch (row.origem) {
     case "pix_recebido":
     case "pix_enviado":

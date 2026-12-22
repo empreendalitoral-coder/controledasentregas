@@ -189,3 +189,8 @@
 - [x] Separar a apresentação da página em um módulo próprio, preservando endereço, indicação, preços e conteúdo.
 - [x] Conferir a prévia e republicar; checagem de código aprovada.
 - [x] Confirmar no endereço público a seção de novidades antes das telas; navegador em 360 × 651 confirmou os seis recursos e SOS no início em https://meuentregapro.app/conheca.
+
+## Fechamento MEI pelo recebido — 22/12/2026
+- [ ] Usar recebimentos confirmados pela data real no relatório e no Assistente MEI, sem duplicar diárias.
+- [ ] Permitir registrar e excluir vendas avulsas CNPJ e incluí-las no relatório e resumo do assistente.
+- [ ] Testar virada do ano, pendências, classificação, salvamento e exportação.

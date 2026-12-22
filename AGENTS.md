@@ -17,7 +17,7 @@
 - Multas are standalone user-owned records in the shared store and atomic backup RPC; never include them in profit calculations without explicit approval.
 - AppShell conversation mode omits legal footer links so the community composer can remain adjacent to the transcript.
 - Fiscal reports derive classification automatically from unified movement origin, never read or write legacy fiscal annotations, and never change operational profit; this removes per-record manual work.
-- Unified financial reads select exactly one work-revenue basis: daily earnings for fiscal reports, actual settlements for cash flow (the default); this prevents counting the same work twice.
+- Unified financial reads select exactly one work-revenue basis: actual dated settlements for fiscal reports, the MEI assistant and cash flow; this prevents counting the same work twice.
 - Referral attribution is fixed at signup; commissions, payment confirmation, reservations and redemptions use authenticated atomic database functions and a first-paid-purchase marker, preventing client-written rewards and duplicate payouts.
 - Referral share links use the shared landing-link builder and both public presentation and auth validate and forward the same referral search parameter; this preserves signup attribution without duplicating reward logic.
 - New-account trial grants and future manual trial approvals read the configured trial duration at grant time; changing configuration never rewrites existing Premium validity.
